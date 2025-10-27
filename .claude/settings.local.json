@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",                 // read files without asking
+      "Edit",                 // write/modify files without asking
+      "Bash(git:*)",          // any git subcommand
+      "Bash(ffmpeg:*)",       // allow ffmpeg
+      "Bash(python:*)",       // allow python
+      "Bash(grep:*)",
+      "Bash(find:*)",      
+      "Bash(uv:*)",
+      "Bash(source:*)",
+      "Bash(xanylabeling version:*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",         // still block dangerous stuff
+      "Bash(rm:*)"
+    ],
+    "ask": []
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
+  }  
+}
