@@ -10,6 +10,8 @@
       "Bash(find:*)",      
       "Bash(uv:*)",
       "Bash(source:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
       "Bash(xanylabeling version:*)"
     ],
     "deny": [

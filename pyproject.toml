@@ -33,7 +33,7 @@ name = "x-anylabeling-cvhub"
 dynamic = ["version"]
 description = "Advanced Auto Labeling Solution with Added Features"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = "==3.12.*"
 license = { "text" = "GPLv3" }
 keywords = ["machine-learning", "deep-learning", "computer-vision", "multi-modal", "auto-labeling", "image-annotation", "AI", "LLM", "VLM", "YOLO", "SAM", "CLIP", "Grounding-DINO", "X-AnyLabeling"]
 authors = [
@@ -115,6 +115,29 @@ gpu-cu11 = [
     "onnxruntime-gpu>=1.15.0,<1.19.0; platform_system != 'Darwin'",
 ]
 
+# Dependency groups for uv -----------------------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+    "build",
+    "black",
+    "flake8",
+    "pyinstaller",
+    "pytest",
+    "twine",
+]
+cpu = [
+    "onnx>=1.15.0",
+    "onnxruntime>=1.15.0",
+]
+gpu = [
+    "onnx>=1.15.0",
+    "onnxruntime-gpu>=1.18.1; platform_system != 'Darwin'",
+]
+gpu-cu11 = [
+    "onnx>=1.15.0,<1.16.1",
+    "onnxruntime-gpu>=1.15.0,<1.19.0; platform_system != 'Darwin'",
+]
+
 [project.urls]
 "Source" = "https://github.com/CVHub520/X-AnyLabeling"
 "Documentation" = "https://github.com/CVHub520/X-AnyLabeling/tree/main/docs"
@@ -169,3 +192,7 @@ exclude = [
   ".venv",
   "anylabeling/resources/resources.py"
 ]
+
+[tool.uv]
+# Default to CPU version for development
+default-groups = ["cpu", "dev"]
